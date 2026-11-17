@@ -7,14 +7,14 @@ object productora {
     var property impuesto = 0
 
     // item 1
-    method gananciaTotal() = self.calcularGananciaBruta() - self.calcularPresupuestosTotales()
+    method gananciaTotal() = self.gananciaBruta() - self.presupuestosTotales()
 
-    method calcularGananciaBruta () {
-        return asistentes.map( { asistente => asistente.calcularGastosHistoricos() } ).sum()
+    method gananciaBruta () {
+        return asistentes.sum({ asistente => asistente.gastosHistoricos() })
     }
 
-    method calcularPresupuestosTotales() {
-        return bandas.map( { banda => banda.presupuesto() } ).sum()
+    method presupuestosTotales() {
+        return bandas.sum({ banda => banda.presupuesto() })
     }
     // item 1 fin
 
@@ -31,7 +31,7 @@ object productora {
     }
 
     method entradasVendidasTotales() {
-        return asistentes.map( { asistente => asistente.historialEntradas() } ).flatten()
+        return asistentes.flatMap( { asistente => asistente.historialEntradas() } )
     }
     // item 3 fin
 

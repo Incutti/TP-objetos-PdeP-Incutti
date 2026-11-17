@@ -130,7 +130,7 @@ describe "Asistentes" {
     test "Sin dinero (saldo 0) no puede comprar: no se agrega al historial ni cambia el saldo" {
         productora.impuesto(0)
         const asistente = new Asistente(dineroDisponible = 0, abono = fan)
-        asistente.comprarEntrada(self.entrada(rock, new Date()))
+        assert.throwsException({ asistente.comprarEntrada(self.entrada(rock, new Date())) })
         assert.equals(0, asistente.historialEntradas().size())
         assert.equals(0, asistente.dineroDisponible())
     }
@@ -138,7 +138,7 @@ describe "Asistentes" {
     test "Con saldo negativo no puede comprar" {
         productora.impuesto(0)
         const asistente = new Asistente(dineroDisponible = -100, abono = fan)
-        asistente.comprarEntrada(self.entrada(rock, new Date()))
+        assert.throwsException({ asistente.comprarEntrada(self.entrada(rock, new Date())) })
         assert.equals(0, asistente.historialEntradas().size())
         assert.equals(-100, asistente.dineroDisponible())
     }
@@ -162,7 +162,7 @@ describe "Asistentes" {
         const entradaNueva = self.entrada(indie, new Date())
         asistente.comprarEntrada(entradaVieja)
         asistente.comprarEntrada(entradaNueva)
-        assert.equals([entradaVieja], asistente.consultarEntradasDelAnio())
+        assert.equals([entradaVieja], asistente.entradasDelAnio())
     }
 
     test "Nombres de bandas por las que compro entradas" {
@@ -170,7 +170,7 @@ describe "Asistentes" {
         const asistente = new Asistente(dineroDisponible = 100000, abono = fan)
         asistente.comprarEntrada(self.entrada(rock, new Date()))
         asistente.comprarEntrada(self.entrada(indie, new Date()))
-        assert.equals(#{"Rockeros", "Mate"}, asistente.consultarNombreDeBandas())
+        assert.equals(#{"Rockeros", "Mate"}, asistente.nombreDeBandas())
     }
 
     test "Nombres de bandas no se repiten si compro dos veces a la misma banda" {
@@ -178,7 +178,7 @@ describe "Asistentes" {
         const asistente = new Asistente(dineroDisponible = 100000, abono = fan)
         asistente.comprarEntrada(self.entrada(rock, new Date()))
         asistente.comprarEntrada(self.entrada(rock, fechaAnioPasado))
-        assert.equals(#{"Rockeros"}, asistente.consultarNombreDeBandas())
+        assert.equals(#{"Rockeros"}, asistente.nombreDeBandas())
     }
 
     test "Bonificar a un vip aumenta su descuento en 1 punto porcentual" {
@@ -231,7 +231,7 @@ describe "Productora - reportes" {
     test "Una compra rechazada no cuenta como entrada vendida" {
         const pobre = new Asistente(dineroDisponible = 0, abono = fan)
         productora.agregarAsistente(pobre)
-        pobre.comprarEntrada(self.entrada(rock))
+        assert.throwsException({ pobre.comprarEntrada(self.entrada(rock)) })
         assert.equals(0, productora.cantidadEntradasVendidas())
     }
 

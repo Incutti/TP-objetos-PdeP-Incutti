@@ -5,8 +5,9 @@ class BandaTrap inherits Banda {
 
     override method canon() = super() * self.popularidad()
     override method gastoExtra() = 0
-    override method popularidad() {
-        if (tieneHielo) return 1000
-        else return 0 
+    override method popularidad(){
+        var popularidad = 0
+        if(tieneHielo) popularidad = 1000
+        return popularidad
     }
 }

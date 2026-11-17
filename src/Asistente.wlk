@@ -8,19 +8,12 @@ class Asistente {
     var property dineroDisponible
     var abono
 
-    method comprarEntrada(entrada) {
-        try {
-            if(self.tieneSuficienteDinero()) {
-                self.pagarEntrada(entrada.precioFinal())
-                self.asistirA(entrada)
-            } 
-            else {
-                throw new NoTieneDineroDisponibleException()
-            }
+    method comprarEntrada(entrada) { 
+        if(!self.tieneSuficienteDinero()) { 
+            throw new NoTieneDineroDisponibleException() 
         } 
-        catch errorNoHayPlata : NoTieneDineroDisponibleException {
-            console.println(errorNoHayPlata.message())
-        }
+        self.pagarEntrada(entrada.precioFinal()) 
+        self.asistirA(entrada) 
     }
 
     method tieneSuficienteDinero() = dineroDisponible > 0 
@@ -33,13 +26,13 @@ class Asistente {
         historialEntradas.add(entrada)
     } 
 
-    method consultarEntradasDelAnio () {
+    method entradasDelAnio () {
         return historialEntradas.filter( { entrada => entrada.esDelAnioPasado() } )
     }
 
-    method consultarNombreDeBandas () = historialEntradas.map( { entrada => entrada.nombreDeBanda() } ).asSet()
+    method nombreDeBandas () = historialEntradas.map( { entrada => entrada.nombreDeBanda() } ).asSet()
 
-    method calcularGastosHistoricos() {
+    method gastosHistoricos() {
         return historialEntradas.map( { entrada => entrada.precioFinal() } ).sum()
     }
 
